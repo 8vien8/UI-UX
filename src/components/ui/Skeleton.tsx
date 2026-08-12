@@ -26,11 +26,6 @@ export function DeviceSkeleton({
   compact = false,
   className,
 }: DeviceSkeletonProps) {
-  /**
-   * =========================================================
-   * MOBILE
-   * =========================================================
-   */
   if (device === "mobile") {
     return (
       <div
@@ -46,7 +41,7 @@ export function DeviceSkeleton({
         aria-label="Mobile loading skeleton"
       >
         <div className="flex h-full min-h-0 flex-col">
-          {/* Device bar */}
+          
           <div
             className={cn(
               "flex shrink-0 justify-center",
@@ -65,7 +60,7 @@ export function DeviceSkeleton({
             />
           </div>
 
-          {/* App */}
+          
           <div
             className={cn(
               "flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl border border-border bg-muted/20",
@@ -74,7 +69,7 @@ export function DeviceSkeleton({
               "lg:gap-2.5 lg:p-3.5",
             )}
           >
-            {/* Profile */}
+            
             <div
               className={cn(
                 "flex min-w-0 shrink-0 items-center",
@@ -106,7 +101,7 @@ export function DeviceSkeleton({
               </div>
             </div>
 
-            {/* Description */}
+            
             <Skeleton
               className={cn("w-full shrink-0", "h-2", "sm:h-2.5", "lg:h-3")}
             />
@@ -115,7 +110,7 @@ export function DeviceSkeleton({
               className={cn("w-5/6 shrink-0", "h-2", "sm:h-2.5", "lg:h-3")}
             />
 
-            {/* Stats */}
+            
             <div
               className={cn(
                 "grid shrink-0 grid-cols-2",
@@ -133,7 +128,7 @@ export function DeviceSkeleton({
               />
             </div>
 
-            {/* Flexible content */}
+            
             {!compact && (
               <div
                 className={cn(
@@ -153,7 +148,7 @@ export function DeviceSkeleton({
               </div>
             )}
 
-            {/* Action */}
+            
             <Skeleton
               className={cn(
                 "w-full shrink-0 rounded-xl",
@@ -168,11 +163,7 @@ export function DeviceSkeleton({
     );
   }
 
-  /**
-   * =========================================================
-   * TABLET
-   * =========================================================
-   */
+  
   if (device === "tablet") {
     return (
       <div
@@ -188,7 +179,7 @@ export function DeviceSkeleton({
         aria-label="Tablet loading skeleton"
       >
         <div className="flex h-full min-h-0 flex-col">
-          {/* Header */}
+          
           <div
             className={cn(
               "flex min-w-0 shrink-0 items-center",
@@ -231,7 +222,7 @@ export function DeviceSkeleton({
             />
           </div>
 
-          {/* Body */}
+          
           <div
             className={cn(
               "grid min-h-0 flex-1 overflow-hidden",
@@ -241,7 +232,7 @@ export function DeviceSkeleton({
               "lg:gap-2",
             )}
           >
-            {/* Sidebar */}
+            
             <div
               className={cn(
                 "flex min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-muted/20",
@@ -263,7 +254,7 @@ export function DeviceSkeleton({
               ))}
             </div>
 
-            {/* Main */}
+            
             <div
               className={cn(
                 "flex min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-muted/20",
@@ -272,7 +263,7 @@ export function DeviceSkeleton({
                 "lg:gap-2.5 lg:p-2.5",
               )}
             >
-              {/* Main content */}
+              
               <Skeleton
                 className={cn(
                   "min-h-0 w-full flex-1 rounded-lg",
@@ -280,12 +271,12 @@ export function DeviceSkeleton({
                 )}
               />
 
-              {/* Title */}
+              
               <Skeleton
                 className={cn("w-3/4 shrink-0", "h-2.5", "sm:h-3", "lg:h-3.5")}
               />
 
-              {/* Description */}
+              
               <Skeleton
                 className={cn("w-full shrink-0", "h-2", "sm:h-2.5", "lg:h-3")}
               />
@@ -294,7 +285,7 @@ export function DeviceSkeleton({
                 className={cn("w-4/5 shrink-0", "h-2", "sm:h-2.5", "lg:h-3")}
               />
 
-              {/* Actions */}
+              
               <div
                 className={cn(
                   "flex shrink-0",
@@ -328,11 +319,7 @@ export function DeviceSkeleton({
     );
   }
 
-  /**
-   * =========================================================
-   * DESKTOP
-   * =========================================================
-   */
+  
   return (
     <div
       className={cn(
@@ -347,7 +334,7 @@ export function DeviceSkeleton({
       aria-label="Desktop loading skeleton"
     >
       <div className="flex h-full min-h-0 flex-col">
-        {/* Header */}
+        
         <div
           className={cn(
             "flex min-w-0 shrink-0 items-center border-b border-border",
@@ -402,25 +389,15 @@ export function DeviceSkeleton({
           />
         </div>
 
-        {/* Body
-            Always:
-            Sidebar | Main | Right
-        */}
+        
         <div
           className={cn(
             "grid min-h-0 flex-1 overflow-hidden",
-
-            // Mobile
             "grid-cols-[1fr_3fr_1fr] gap-1",
-
-            // Tablet
             "sm:grid-cols-[1fr_4fr_1fr] sm:gap-1.5",
-
-            // Desktop
             "lg:grid-cols-[1.1fr_5fr_1.3fr] lg:gap-2.5",
           )}
         >
-          {/* Sidebar */}
           <div
             className={cn(
               "flex min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-muted/20",
@@ -442,7 +419,7 @@ export function DeviceSkeleton({
             ))}
           </div>
 
-          {/* Main */}
+          
           <div
             className={cn(
               "flex min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-muted/20",
@@ -451,7 +428,7 @@ export function DeviceSkeleton({
               "lg:gap-2.5 lg:p-2.5",
             )}
           >
-            {/* Main header */}
+            
             <div className="flex min-w-0 shrink-0 items-center justify-between gap-1">
               <Skeleton
                 className={cn(
@@ -472,7 +449,7 @@ export function DeviceSkeleton({
               />
             </div>
 
-            {/* Stats */}
+            
             <div
               className={cn(
                 "grid min-w-0 shrink-0 grid-cols-3",
@@ -509,7 +486,7 @@ export function DeviceSkeleton({
               />
             </div>
 
-            {/* Main content */}
+            
             <Skeleton
               className={cn(
                 "min-h-0 w-full flex-1 rounded-md",
@@ -518,7 +495,7 @@ export function DeviceSkeleton({
               )}
             />
 
-            {/* Description */}
+            
             <div
               className={cn(
                 "min-w-0 shrink-0",
@@ -547,7 +524,7 @@ export function DeviceSkeleton({
             </div>
           </div>
 
-          {/* Right */}
+          
           <div
             className={cn(
               "flex min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-muted/20",

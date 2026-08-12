@@ -61,13 +61,6 @@ export function ContactFooter() {
               </Link>
             ))}
           </div>
-
-          <div className="mt-8">
-            <Button size="lg" onClick={() => window.open("/cv.pdf", "_blank")}>
-              <Download className="h-4 w-4" />
-              Download CV (PDF)
-            </Button>
-          </div>
         </div>
 
         <div className="mt-4 md:mt-2 w-[calc(100%-20px)] lg:max-w-full m-auto relative z-10 inset-0 flex items-end justify-center pointer-events-none select-none">

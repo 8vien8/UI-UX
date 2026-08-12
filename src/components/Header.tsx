@@ -47,7 +47,7 @@ export function Header() {
       <div className="section-container flex h-16 items-center justify-between">
         <Link
           href="/"
-          className="font-semibold tracking-tight text-foreground"
+          className="text-2xl font-semibold tracking-tight text-foreground"
           onClick={() => {
             if (isHomePage) {
               window.scrollTo({
@@ -88,7 +88,7 @@ export function Header() {
             aria-label={
               theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
             }
-            className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-border bg-surface text-foreground transition-colors hover:border-accent/40"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-border/60 bg-surface/40 text-foreground hover:text-accent transition-colors hover:border-accent/40"
           >
             {theme === "dark" ? (
               <Sun className="h-4 w-4" />

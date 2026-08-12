@@ -67,16 +67,19 @@ export function Hero() {
           </p>
 
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button size="lg" onClick={() => scrollToSection("work")}>
+            <Button
+              size="lg"
+              variant="outline"
+              onClick={() => scrollToSection("work")}
+            >
               View Case Studies
             </Button>
             <Button
-              variant="outline"
               size="lg"
-              onClick={() => window.open("/cv.pdf", "_blank")}
+              onClick={() => scrollToSection("contact")}
+              className="cursor-pointer"
             >
-              <Download className="h-4 w-4" />
-              Download CV
+              Booking now
             </Button>
           </div>
         </motion.div>

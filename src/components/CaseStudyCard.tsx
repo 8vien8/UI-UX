@@ -4,21 +4,25 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowUpRight,
+  Briefcase,
   Check,
+  CheckCircle,
   ChevronDown,
   CircleAlert,
   CircleDashed,
   CircleOff,
   Clock3,
   Code2,
+  GraduationCap,
   Inbox,
   Layers3,
+  List,
   LoaderCircle,
   LucideIcon,
   Palette,
   Send,
-  Sparkles,
   WifiOff,
+  Workflow,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
@@ -28,21 +32,13 @@ import { cn } from "@/lib/utils";
 
 const STATE_COLORS: Record<CaseStudyState, string> = {
   default: "border-accent/30 bg-accent-muted/30 text-accent",
-
   loading: "border-border bg-muted skeleton-shimmer text-muted-foreground",
-
   sending: "border-info/30 bg-info-muted/50 text-info",
-
   success: "border-success/30 bg-success-muted/50 text-success",
-
   error: "border-error/30 bg-error-muted/50 text-error",
-
   offline: "border-offline/30 bg-offline-muted/50 text-offline",
-
   empty: "border-empty/30 bg-empty-muted/50 text-empty",
-
   disabled: "border-border bg-muted/60 text-muted-foreground",
-
   pending: "border-pending/30 bg-pending-muted/50 text-pending",
 };
 
@@ -80,10 +76,6 @@ export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
       }}
       className="group overflow-hidden rounded-3xl border border-border bg-surface shadow-sm transition-shadow duration-300 hover:shadow-lg hover:shadow-black/5"
     >
-      {/* =========================================================
-          HEADER
-      ========================================================= */}
-
       <div className="relative overflow-hidden border-b border-border bg-gradient-to-br from-accent/10 via-transparent to-transparent p-6 sm:p-8">
         <div className="pointer-events-none absolute -right-20 -top-20 h-48 w-48 rounded-full bg-accent/10 blur-3xl transition-opacity duration-500 group-hover:opacity-100" />
 
@@ -120,8 +112,6 @@ export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
             </Link>
           </div>
 
-          {/* Tech stack */}
-
           <div className="mt-6 flex flex-wrap gap-2">
             {study.techStack.map((tech) => (
               <span
@@ -133,18 +123,12 @@ export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
             ))}
           </div>
 
-          {/* Role */}
-
           <p className="mt-4 text-sm text-muted-foreground">
             <span className="font-medium text-foreground">Role:</span>{" "}
             {study.role}
           </p>
         </div>
       </div>
-
-      {/* =========================================================
-          KEY OUTCOMES
-      ========================================================= */}
 
       <div className="grid border-b border-border sm:grid-cols-3">
         {study.results.slice(0, 3).map((result, resultIndex) => (
@@ -166,10 +150,6 @@ export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
           </div>
         ))}
       </div>
-
-      {/* =========================================================
-          EXPAND CONTROL
-      ========================================================= */}
 
       <div className="p-6 sm:p-8">
         <button
@@ -217,12 +197,8 @@ export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
               className="overflow-hidden"
             >
               <div className="space-y-10 pt-8">
-                {/* =================================================
-                    CONTEXT
-                ================================================= */}
-
                 <Block
-                  icon={<Sparkles className="h-4 w-4" />}
+                  icon={<Briefcase className="h-4 w-4" />}
                   title="Context & Problem"
                 >
                   <div className="grid gap-6 md:grid-cols-2">
@@ -232,14 +208,7 @@ export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
                   </div>
                 </Block>
 
-                {/* =================================================
-                    CONSTRAINTS
-                ================================================= */}
-
-                <Block
-                  icon={<Layers3 className="h-4 w-4" />}
-                  title="Constraints"
-                >
+                <Block icon={<List className="h-4 w-4" />} title="Constraints">
                   <div className="grid gap-3 sm:grid-cols-2">
                     {study.constraints.map((item) => (
                       <div
@@ -256,11 +225,7 @@ export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
                   </div>
                 </Block>
 
-                {/* =================================================
-                    PROCESS
-                ================================================= */}
-
-                <Block icon={<Sparkles className="h-4 w-4" />} title="Process">
+                <Block icon={<Workflow className="h-4 w-4" />} title="Process">
                   <ol className="grid gap-4 md:grid-cols-2">
                     {study.process.map((step, stepIndex) => (
                       <li
@@ -278,10 +243,6 @@ export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
                     ))}
                   </ol>
                 </Block>
-
-                {/* =================================================
-                    DESIGN → CODE
-                ================================================= */}
 
                 <Block
                   icon={<Code2 className="h-4 w-4" />}
@@ -310,10 +271,6 @@ export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
                   </div>
                 </Block>
 
-                {/* =================================================
-                    STATES
-                ================================================= */}
-
                 <Block
                   icon={<Layers3 className="h-4 w-4" />}
                   title="States & Edge Cases"
@@ -325,26 +282,21 @@ export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
                   </div>
                 </Block>
 
-                {/* =================================================
-                    RESULTS + LEARNINGS
-                ================================================= */}
-
                 <div className="grid gap-8 md:grid-cols-2">
-                  <Block icon={<Check className="h-4 w-4" />} title="Results">
+                  <Block
+                    icon={<CheckCircle className="h-4 w-4" />}
+                    title="Results"
+                  >
                     <BulletList items={study.results} />
                   </Block>
 
                   <Block
-                    icon={<Sparkles className="h-4 w-4" />}
+                    icon={<GraduationCap className="h-4 w-4" />}
                     title="Key Learnings"
                   >
                     <BulletList items={study.learnings} />
                   </Block>
                 </div>
-
-                {/* =================================================
-                    CTA
-                ================================================= */}
 
                 <div className="flex flex-col gap-4 rounded-2xl border border-accent/20 bg-accent/[0.04] p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
                   <div>
@@ -375,10 +327,6 @@ export function CaseStudyCard({ study, index }: CaseStudyCardProps) {
   );
 }
 
-/* ===============================================================
-   BLOCK
-================================================================ */
-
 function Block({
   title,
   icon,
@@ -391,7 +339,11 @@ function Block({
   return (
     <section>
       <div className="mb-4 flex items-center gap-2">
-        {icon && <span className="text-accent">{icon}</span>}
+        {icon && (
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-accent/10 text-accent">
+            {icon}
+          </span>
+        )}
 
         <h4 className="text-sm font-semibold uppercase tracking-[0.14em] text-foreground">
           {title}
@@ -402,10 +354,6 @@ function Block({
     </section>
   );
 }
-
-/* ===============================================================
-   TEXT PANEL
-================================================================ */
 
 function TextPanel({
   label,
@@ -433,10 +381,6 @@ function TextPanel({
     </div>
   );
 }
-
-/* ===============================================================
-   STATE CARD
-================================================================ */
 
 function StateCard({ state }: { state: CaseStudy["states"][number] }) {
   const stateColor = STATE_COLORS[state.name];
@@ -473,10 +417,6 @@ function StateCard({ state }: { state: CaseStudy["states"][number] }) {
     </div>
   );
 }
-
-/* ===============================================================
-   COMPARISON TABLE
-================================================================ */
 
 function ComparisonTable({
   title,
@@ -535,10 +475,6 @@ function ComparisonTable({
     </div>
   );
 }
-
-/* ===============================================================
-   BULLET LIST
-================================================================ */
 
 function BulletList({ items }: { items: string[] }) {
   return (

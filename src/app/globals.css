@@ -5,160 +5,89 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
-
   --color-border: var(--border);
-
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
-
   --color-accent: var(--accent);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent-muted: var(--accent-muted);
-
   --color-success: var(--success);
   --color-success-muted: var(--success-muted);
-
   --color-error: var(--error);
   --color-error-muted: var(--error-muted);
-
   --color-warning: var(--warning);
   --color-warning-muted: var(--warning-muted);
-
   --color-info: var(--info);
   --color-info-muted: var(--info-muted);
-
-  /* Case study states */
   --color-offline: var(--offline);
   --color-offline-muted: var(--offline-muted);
-
   --color-empty: var(--empty);
   --color-empty-muted: var(--empty-muted);
-
   --color-pending: var(--pending);
   --color-pending-muted: var(--pending-muted);
-
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-
   --spacing-section: 6rem;
 }
 
 :root {
-  --background: #fafafa;
-  --foreground: #0a0a0a;
-
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-
-  --border: #e4e4e7;
-
+  --background: #f4f4f5;
+  --foreground: #18181b;
+  --muted: #e4e4e7;
+  --muted-foreground: #52525b;
+  --border: #d4d4d8;
   --surface: #ffffff;
   --surface-elevated: #ffffff;
-
-  /* Brand */
-  --accent: #0d9488;
+  --accent: #0f766e;
   --accent-foreground: #ffffff;
-  --accent-muted: #ccfbf1;
-
-  /* Success */
-  --success: #16a34a;
-  --success-muted: #dcfce7;
-
-  /* Error */
+  --accent-muted: #99f6e4;
+  --success: #15803d;
+  --success-muted: #bbf7d0;
   --error: #dc2626;
-  --error-muted: #fee2e2;
-
-  /* Warning */
-  --warning: #d97706;
-  --warning-muted: #fef3c7;
-
-  /* Info / Sending */
-  --info: #2563eb;
-  --info-muted: #dbeafe;
-
-  /* Offline */
-  --offline: #ea580c;
-  --offline-muted: #ffedd5;
-
-  /* Empty */
-  --empty: #7c3aed;
-  --empty-muted: #ede9fe;
-
-  /* Pending */
-  --pending: #ca8a04;
-  --pending-muted: #fef9c3;
-}
-:root {
-  --background: #fafafa;
-  --foreground: #0a0a0a;
-  --muted: #f4f4f5;
-  --muted-foreground: #71717a;
-  --border: #e4e4e7;
-  --surface: #ffffff;
-  --surface-elevated: #ffffff;
-  --accent: #0d9488;
-  --accent-foreground: #ffffff;
-  --accent-muted: #ccfbf1;
-  --success: #16a34a;
-  --success-muted: #dcfce7;
-  --error: #dc2626;
-  --error-muted: #fee2e2;
-  --warning: #d97706;
-  --warning-muted: #fef3c7;
-  --info: #2563eb;
-  --info-muted: #dbeafe;
+  --error-muted: #fecaca;
+  --warning: #b45309;
+  --warning-muted: #fde68a;
+  --info: #1d4ed8;
+  --info-muted: #bfdbfe;
+  --offline: #c2410c;
+  --offline-muted: #fed7aa;
+  --empty: #6d28d9;
+  --empty-muted: #ddd6fe;
+  --pending: #a16207;
+  --pending-muted: #fef08a;
 }
 
 .dark {
   --background: #09090b;
   --foreground: #fafafa;
-
   --muted: #18181b;
   --muted-foreground: #a1a1aa;
-
   --border: #27272a;
-
   --surface: #0f0f12;
   --surface-elevated: #18181b;
-
-  /* Brand */
   --accent: #2dd4bf;
   --accent-foreground: #042f2e;
   --accent-muted: #134e4a;
-
-  /* Success */
   --success: #22c55e;
   --success-muted: #14532d;
-
-  /* Error */
   --error: #ef4444;
   --error-muted: #450a0a;
-
-  /* Warning */
   --warning: #f59e0b;
   --warning-muted: #451a03;
-
-  /* Info / Sending */
   --info: #60a5fa;
   --info-muted: #1e3a8a;
-
-  /* Offline */
   --offline: #fb923c;
   --offline-muted: #431407;
-
-  /* Empty */
   --empty: #a78bfa;
   --empty-muted: #2e1065;
-
-  /* Pending */
   --pending: #facc15;
   --pending-muted: #422006;
 }
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
@@ -167,14 +96,15 @@ body {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
 }
 
 ::selection {
-  background: color-mix(in srgb, var(--accent) 30%, transparent);
+  background: color-mix(in srgb, var(--accent) 35%, transparent);
 }
 
 .section-container {
-  @apply mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8;
+  @apply mx-auto w-full min-w-0 max-w-6xl px-4 sm:px-6 lg:px-8;
 }
 
 .section-padding {
@@ -186,7 +116,7 @@ body {
 }
 
 .section-title {
-  @apply text-3xl font-semibold tracking-tight sm:text-4xl;
+  @apply text-3xl font-semibold tracking-tight text-foreground sm:text-4xl;
 }
 
 .section-description {
@@ -194,7 +124,7 @@ body {
 }
 
 .glass-card {
-  @apply rounded-2xl border border-border bg-surface/80 backdrop-blur-sm;
+  @apply rounded-2xl border border-border bg-surface/90 shadow-sm backdrop-blur-sm;
 }
 
 :focus-visible {
@@ -207,7 +137,6 @@ body {
     opacity: 1;
     transform: translateY(0);
   }
-
   50% {
     opacity: 0.7;
     transform: translateY(-1px);
@@ -219,12 +148,10 @@ body {
     opacity: 0;
     transform: scale(0.96);
   }
-
   60% {
     opacity: 1;
     transform: scale(1.02);
   }
-
   100% {
     opacity: 1;
     transform: scale(1);
@@ -236,15 +163,12 @@ body {
   100% {
     transform: translateX(0);
   }
-
   25% {
     transform: translateX(-3px);
   }
-
   50% {
     transform: translateX(3px);
   }
-
   75% {
     transform: translateX(-2px);
   }
@@ -255,7 +179,6 @@ body {
   100% {
     opacity: 0.75;
   }
-
   50% {
     opacity: 1;
   }
@@ -267,7 +190,6 @@ body {
     opacity: 0.8;
     transform: translateY(0);
   }
-
   50% {
     opacity: 1;
     transform: translateY(-2px);
@@ -279,7 +201,6 @@ body {
   100% {
     opacity: 0.65;
   }
-
   50% {
     opacity: 1;
   }
@@ -297,9 +218,9 @@ body {
 .skeleton-shimmer {
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--muted-foreground) 8%, transparent) 25%,
-    color-mix(in srgb, var(--muted-foreground) 18%, transparent) 50%,
-    color-mix(in srgb, var(--muted-foreground) 8%, transparent) 75%
+    color-mix(in srgb, var(--muted-foreground) 10%, transparent) 25%,
+    color-mix(in srgb, var(--muted-foreground) 22%, transparent) 50%,
+    color-mix(in srgb, var(--muted-foreground) 10%, transparent) 75%
   );
   background-size: 200% 100%;
   animation: skeleton-shimmer 2.5s ease-in-out infinite;

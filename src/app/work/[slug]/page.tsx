@@ -699,8 +699,13 @@ function ComparisonTable({
                   {key}
                 </code>
 
-                <span className="max-w-[180px] text-right text-xs leading-5 text-muted-foreground">
+                <span className="flex max-w-[200px] items-center justify-end gap-1 text-right text-xs leading-5 text-muted-foreground">
                   {row.value}
+
+                  <span
+                    className="h-3 w-3 shrink-0 rounded-sm border border-border"
+                    style={{ backgroundColor: row.value }}
+                  />
                 </span>
               </div>
             );

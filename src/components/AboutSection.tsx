@@ -10,7 +10,7 @@ export function AboutSection() {
         <h2 className="section-title">From FE Dev to UI/UX</h2>
 
         <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_280px] lg:items-start">
-          {/* Content */}
+          
           <div className="max-w-3xl space-y-5 text-base leading-relaxed text-muted-foreground">
             <p>
               I started as a frontend developer shipping production features —
@@ -37,7 +37,7 @@ export function AboutSection() {
             </p>
           </div>
 
-          {/* Portrait */}
+          
           <div className="lg:sticky lg:top-24">
             <div className="rounded-3xl border border-border bg-surface p-4">
               <div className="relative aspect-square overflow-hidden rounded-2xl bg-muted pointer-events-none">
