@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import "./globals.css";
 import { ScrollToTopButton } from "@/components/ScrollToTopButton";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { defaultMetadata, personJsonLd, websiteJsonLd } from "@/lib/seo";
+import "./globals.css";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -10,11 +12,7 @@ const inter = Inter({
   display: "swap",
 });
 
-export const metadata: Metadata = {
-  title: "UI/UX Engineer Portfolio",
-  description:
-    "Portfolio of a UI/UX Engineer — designing interfaces and building them with React, Next.js, and design systems.",
-};
+export const metadata: Metadata = defaultMetadata;
 
 export default function RootLayout({
   children,
@@ -29,12 +27,14 @@ export default function RootLayout({
             __html: `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`,
           }}
         />
+        <link rel="icon" href="/svg/favicon.svg" sizes="any" />
       </head>
       <body className={`${inter.variable} antialiased`}>
+        <JsonLd data={personJsonLd()} />
+        <JsonLd data={websiteJsonLd()} />
         <ThemeProvider>
-          <>
-            {children} <ScrollToTopButton />
-          </>
+          {children}
+          <ScrollToTopButton />
         </ThemeProvider>
       </body>
     </html>

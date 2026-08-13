@@ -31,7 +31,7 @@ export function ContactFooter() {
   return (
     <footer
       id="contact"
-      className="scroll-mt-16 border-t border-border pt-10 md:pt-14"
+      className="scroll-mt-16 border-t border-border pt-10 md:pt-14 lg:pt-17"
     >
       <div className="section-container">
         <div className="rounded-3xl border border-border bg-gradient-to-br from-accent/10 via-surface to-surface p-8 sm:p-10">
@@ -69,7 +69,7 @@ export function ContactFooter() {
           </h2>
         </div>
         <p className="mt-6 py-2 text-center text-sm text-muted-foreground">
-          © 2026 Vien Vu. All rights reserved.
+          © 2025 Vien Vu. All rights reserved.
         </p>
       </div>
     </footer>

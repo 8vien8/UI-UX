@@ -79,7 +79,7 @@ export function Hero() {
               onClick={() => scrollToSection("contact")}
               className="cursor-pointer"
             >
-              Booking now
+              Contact now
             </Button>
           </div>
         </motion.div>
