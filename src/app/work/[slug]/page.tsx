@@ -7,6 +7,7 @@ import { CaseStudyEyebrow } from "@/components/case-study/CaseStudyEyebrow";
 import { CaseStudySections } from "@/components/case-study/CaseStudySections";
 import { MetaItem } from "@/components/case-study/MetaItem";
 import { ProjectNavigation } from "@/components/case-study/ProjectNavigation";
+import { ProjectOverviewBar } from "@/components/case-study/ProjectOverviewBar";
 import { ResultsHighlight } from "@/components/case-study/ResultsHighlight";
 import { TechStackBadges } from "@/components/case-study/TechStackBadges";
 import { CASE_STUDIES, getCaseStudyBySlug } from "@/data/caseStudies";
@@ -40,9 +41,12 @@ export async function generateMetadata({ params }: WorkPageProps) {
 const SECTION_LINKS = [
   { href: "#context", label: "Context" },
   { href: "#constraints", label: "Constraints" },
+  { href: "#layout-overview", label: "Layout" },
   { href: "#process", label: "Process" },
   { href: "#design-code", label: "Design → Code" },
+  { href: "#accessibility", label: "Accessibility" },
   { href: "#states", label: "States" },
+  { href: "#timeline", label: "Timeline" },
   { href: "#results", label: "Results" },
 ];
 
@@ -106,6 +110,10 @@ export default async function WorkPage({ params }: WorkPageProps) {
 
           <section className="mt-8">
             <ResultsHighlight results={study.results} />
+          </section>
+
+          <section className="mt-8">
+            <ProjectOverviewBar study={study} />
           </section>
 
           <nav

@@ -24,6 +24,24 @@ export interface CaseStudyStateItem {
   description: string;
 }
 
+export interface DeviceLayoutInfo {
+  device: "mobile" | "tablet" | "desktop";
+  breakpoint: string;
+  columns: string;
+  layoutDescription: string;
+  keyFeatures: string[];
+}
+
+export interface ProjectTimeline {
+  duration: string;
+  phases: string[];
+}
+
+export interface AccessibilityInfo {
+  standards: string[];
+  keyPractices: string[];
+}
+
 export interface CaseStudy {
   slug: string;
   title: string;
@@ -44,6 +62,12 @@ export interface CaseStudy {
 
   results: string[];
   learnings: string[];
+
+  layoutOverview: DeviceLayoutInfo[];
+  timeline: ProjectTimeline;
+  accessibility: AccessibilityInfo;
+  targetAudience: string;
+  designPhilosophy: string;
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
@@ -315,6 +339,75 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Shared tokens create a stronger bridge between design and frontend code",
       "Micro-interactions should communicate system status rather than simply add motion",
     ],
+
+    layoutOverview: [
+      {
+        device: "mobile",
+        breakpoint: "390px",
+        columns: "1 column",
+        layoutDescription:
+          "Full-width single-column chat view with bottom-anchored composer. Messages stack vertically with touch-optimized spacing.",
+        keyFeatures: [
+          "Bottom-anchored message composer with safe-area inset",
+          "Full-width message bubbles with swipe-to-reply gesture area",
+          "Collapsible header showing participant info and connection status",
+          "Pull-to-load older messages with skeleton feedback",
+        ],
+      },
+      {
+        device: "tablet",
+        breakpoint: "768px",
+        columns: "2 columns",
+        layoutDescription:
+          "Split-pane layout with conversation list on the left and active chat on the right. Both panes remain visible simultaneously.",
+        keyFeatures: [
+          "Persistent sidebar with conversation list and search",
+          "Active chat occupies the remaining space",
+          "Resizable pane divider for user preference",
+          "Participant details accessible via slide-over panel",
+        ],
+      },
+      {
+        device: "desktop",
+        breakpoint: "1280px",
+        columns: "3 panes",
+        layoutDescription:
+          "Three-pane layout: conversation list, active chat, and participant/details panel. All context is visible without navigation.",
+        keyFeatures: [
+          "Fixed sidebar for conversation navigation and search",
+          "Central chat pane with expanded message actions on hover",
+          "Right panel for participant details, shared media, and pinned messages",
+          "Keyboard shortcuts for switching conversations and actions",
+        ],
+      },
+    ],
+
+    timeline: {
+      duration: "4 weeks",
+      phases: [
+        "State mapping & edge-case identification",
+        "Figma component design with state variants",
+        "Design token definition & CSS variable mapping",
+        "React component implementation",
+        "Accessibility audit & motion refinement",
+      ],
+    },
+
+    accessibility: {
+      standards: ["WCAG 2.1 AA", "ARIA Live Regions"],
+      keyPractices: [
+        "Screen-reader announcements for new messages and status changes",
+        "Keyboard navigation between conversations and message actions",
+        "Focus management when entering and leaving chat views",
+        "High-contrast message states with non-color status indicators",
+        "Reduced-motion support for all animations",
+      ],
+    },
+
+    targetAudience: "Messaging product teams building resilient real-time chat interfaces",
+
+    designPhilosophy:
+      "Every state is a design decision. CatChat treats loading, failure, and recovery as first-class interface states rather than afterthoughts — ensuring users always understand what happened, what is happening, and what they can do next.",
   },
 
   {
@@ -591,6 +684,76 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Incremental migration is often more practical than rebuilding an existing product",
       "Accessibility and responsive behavior belong at the component level",
     ],
+
+    layoutOverview: [
+      {
+        device: "mobile",
+        breakpoint: "390px",
+        columns: "1 column",
+        layoutDescription:
+          "Stacked single-column dashboard with collapsible sections. Charts and metrics reorganize into scrollable vertical cards.",
+        keyFeatures: [
+          "Collapsible metric cards for progressive disclosure",
+          "Full-width charts with horizontal scroll for data tables",
+          "Bottom navigation for section switching",
+          "Touch-friendly filter chips and action buttons",
+        ],
+      },
+      {
+        device: "tablet",
+        breakpoint: "768px",
+        columns: "2 columns",
+        layoutDescription:
+          "Two-column grid with primary metrics and charts filling the main area. Sidebar navigation collapses into a top bar.",
+        keyFeatures: [
+          "2-column metric grid with balanced card sizing",
+          "Side-by-side chart comparisons",
+          "Collapsible sidebar for navigation and filters",
+          "Inline editing for quick data modifications",
+        ],
+      },
+      {
+        device: "desktop",
+        breakpoint: "1280px",
+        columns: "Multi-column grid",
+        layoutDescription:
+          "Full dashboard layout with persistent sidebar navigation, multi-column metric grid, and expandable detail panels.",
+        keyFeatures: [
+          "Persistent sidebar with navigation and global filters",
+          "Multi-column metric grid with drag-to-reorder",
+          "Expandable chart panels with full-screen mode",
+          "Data table with sortable columns and inline actions",
+        ],
+      },
+    ],
+
+    timeline: {
+      duration: "6 weeks",
+      phases: [
+        "Visual audit & inconsistency cataloging",
+        "Semantic token system definition",
+        "Figma component library creation",
+        "React component implementation & Storybook",
+        "Incremental migration & QA validation",
+        "Dark mode & responsive testing",
+      ],
+    },
+
+    accessibility: {
+      standards: ["WCAG 2.1 AA", "WAI-ARIA Patterns"],
+      keyPractices: [
+        "Focus-visible indicators on all interactive components",
+        "Color contrast validation across light and dark themes",
+        "Keyboard-navigable data tables with row selection",
+        "Semantic HTML structure for dashboard sections",
+        "Screen-reader-friendly chart summaries and data labels",
+      ],
+    },
+
+    targetAudience: "Product teams maintaining B2B analytics dashboards at scale",
+
+    designPhilosophy:
+      "A design system is only as strong as its weakest inconsistency. This redesign replaces ad-hoc visual decisions with semantic tokens that encode meaning — ensuring every component speaks the same visual language across the entire product.",
   },
 
   {
@@ -817,6 +980,75 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Optimistic cart updates need a visible recovery path when inventory or network state changes",
       "Product cards should communicate enough information without becoming miniature product pages",
     ],
+
+    layoutOverview: [
+      {
+        device: "mobile",
+        breakpoint: "390px",
+        columns: "1 column",
+        layoutDescription:
+          "Single-column product feed optimized for thumb-reach browsing. Sticky cart summary and bottom-sheet filters.",
+        keyFeatures: [
+          "Vertical product card feed with lazy-loaded images",
+          "Bottom-sheet filter panel with swipe-to-dismiss",
+          "Sticky mini-cart indicator with item count",
+          "Full-screen product detail with gesture navigation",
+        ],
+      },
+      {
+        device: "tablet",
+        breakpoint: "768px",
+        columns: "2 columns",
+        layoutDescription:
+          "Two-column product grid with persistent filter sidebar. Product details open in expanded view without leaving the listing.",
+        keyFeatures: [
+          "2-column product grid with consistent card heights",
+          "Sidebar filter panel visible by default",
+          "Quick-view product modal for fast comparison",
+          "Cart drawer slides in from the right edge",
+        ],
+      },
+      {
+        device: "desktop",
+        breakpoint: "1280px",
+        columns: "3–4 columns",
+        layoutDescription:
+          "Multi-column product grid with advanced filtering, sorting, and a persistent cart sidebar for seamless shopping flow.",
+        keyFeatures: [
+          "3 to 4 column responsive product grid",
+          "Persistent sidebar with advanced filters and sort",
+          "Hover-to-preview product variant switcher",
+          "Sticky cart sidebar with real-time totals",
+        ],
+      },
+    ],
+
+    timeline: {
+      duration: "5 weeks",
+      phases: [
+        "Shopping journey mapping & friction analysis",
+        "Component design for product, cart, and checkout flows",
+        "Design token system for commerce surfaces",
+        "React implementation with optimistic cart",
+        "Checkout validation & responsive QA",
+      ],
+    },
+
+    accessibility: {
+      standards: ["WCAG 2.1 AA"],
+      keyPractices: [
+        "Keyboard-navigable product grid with arrow-key support",
+        "Screen-reader-friendly product card labels with price and availability",
+        "Touch targets meet minimum 44×44px for all purchase actions",
+        "Focus management during cart updates and checkout transitions",
+        "Color-independent stock and promotion indicators",
+      ],
+    },
+
+    targetAudience: "E-commerce teams building conversion-focused shopping experiences",
+
+    designPhilosophy:
+      "Great shopping UX removes friction, not features. ShopFlow prioritizes clarity at every decision point — from variant selection to checkout — so users always know what they are buying, what it costs, and what happens next.",
   },
 
   {
@@ -1015,6 +1247,75 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Accessibility is especially important when color represents positive or negative financial changes",
       "Sensitive information needs dedicated interaction patterns rather than being treated as ordinary text",
     ],
+
+    layoutOverview: [
+      {
+        device: "mobile",
+        breakpoint: "390px",
+        columns: "1 column",
+        layoutDescription:
+          "Single-column dashboard with balance hero card, scrollable spending categories, and transaction list with pull-to-refresh.",
+        keyFeatures: [
+          "Balance hero card with privacy toggle",
+          "Horizontal scroll for spending category chips",
+          "Transaction cards replace data tables on small screens",
+          "Bottom tab navigation between dashboard, transactions, and insights",
+        ],
+      },
+      {
+        device: "tablet",
+        breakpoint: "768px",
+        columns: "2 columns",
+        layoutDescription:
+          "Two-column layout with account overview and charts on the left, transaction feed on the right. Insights panel available via tab.",
+        keyFeatures: [
+          "Side-by-side balance overview and spending chart",
+          "Transaction list with inline status indicators",
+          "Tabbed navigation between dashboard and insights",
+          "Collapsible account selector for multi-account users",
+        ],
+      },
+      {
+        device: "desktop",
+        breakpoint: "1280px",
+        columns: "3 columns",
+        layoutDescription:
+          "Full dashboard layout with sidebar navigation, central analytics area with charts and metrics, and right panel for transaction details.",
+        keyFeatures: [
+          "Persistent sidebar with account navigation and quick actions",
+          "Central area with interactive charts and metric cards",
+          "Right panel for transaction details and filtering",
+          "Privacy mode toggle accessible from header",
+        ],
+      },
+    ],
+
+    timeline: {
+      duration: "5 weeks",
+      phases: [
+        "Financial UX research & question mapping",
+        "Information hierarchy & progressive disclosure design",
+        "Figma component design with financial state variants",
+        "React implementation with data visualization",
+        "Privacy patterns, accessibility, and responsive QA",
+      ],
+    },
+
+    accessibility: {
+      standards: ["WCAG 2.1 AA", "ARIA Widgets"],
+      keyPractices: [
+        "Non-color indicators for positive, negative, and pending financial states",
+        "Accessible chart alternatives with text summaries",
+        "Privacy toggle with screen-reader announcement",
+        "Keyboard-navigable transaction list with detail expansion",
+        "High-contrast mode support for financial status indicators",
+      ],
+    },
+
+    targetAudience: "Fintech teams building personal finance dashboards for everyday users",
+
+    designPhilosophy:
+      "Financial data should inform, not overwhelm. FinTrack uses progressive disclosure and strong visual hierarchy to answer the questions users actually have — what changed, why it matters, and what needs attention — without burying them in raw numbers.",
   },
 
   {
@@ -1206,6 +1507,75 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Progress indicators work best when they communicate both position and completion",
       "Healthcare interfaces benefit from calm visual hierarchy and plain language",
     ],
+
+    layoutOverview: [
+      {
+        device: "mobile",
+        breakpoint: "390px",
+        columns: "1 column",
+        layoutDescription:
+          "Single-column stepped form flow with one question per screen. Progress indicator at top, navigation buttons at bottom.",
+        keyFeatures: [
+          "One question per screen to reduce cognitive load",
+          "Sticky progress bar showing current step and completion",
+          "Bottom-anchored navigation with back and next buttons",
+          "Full-screen provider cards with tap-to-select",
+        ],
+      },
+      {
+        device: "tablet",
+        breakpoint: "768px",
+        columns: "2 columns",
+        layoutDescription:
+          "Split view with form steps on the left and contextual information or appointment summary on the right.",
+        keyFeatures: [
+          "Persistent appointment summary in the right panel",
+          "Provider search with grid layout for results",
+          "Date picker with calendar and time slot grid",
+          "Step navigation via sidebar progress indicator",
+        ],
+      },
+      {
+        device: "desktop",
+        breakpoint: "1280px",
+        columns: "Centered form + sidebar",
+        layoutDescription:
+          "Centered form container with a fixed sidebar showing appointment summary, progress, and contextual help.",
+        keyFeatures: [
+          "Centered form container with max-width constraint",
+          "Fixed sidebar with live appointment summary",
+          "Horizontal step indicator with clickable completed steps",
+          "Inline validation with contextual help tooltips",
+        ],
+      },
+    ],
+
+    timeline: {
+      duration: "4 weeks",
+      phases: [
+        "Appointment journey mapping & step decomposition",
+        "Form component design with validation states",
+        "Provider card & availability component design",
+        "React implementation with progressive form flow",
+        "Accessibility audit & responsive form testing",
+      ],
+    },
+
+    accessibility: {
+      standards: ["WCAG 2.1 AA", "ARIA Forms"],
+      keyPractices: [
+        "Predictable keyboard navigation through multi-step form",
+        "Screen-reader-friendly form labels and error announcements",
+        "Focus management when transitioning between form steps",
+        "Plain language for medical terminology and instructions",
+        "Time slot selection accessible via keyboard arrow navigation",
+      ],
+    },
+
+    targetAudience: "Healthcare platforms simplifying appointment booking for patients",
+
+    designPhilosophy:
+      "Healthcare booking should feel calm, not clinical. MediCare reduces cognitive overload by presenting one clear decision at a time, preserving context through persistent summaries, and using plain language that patients actually understand.",
   },
 
   {
@@ -1404,6 +1774,75 @@ export const CASE_STUDIES: CaseStudy[] = [
       "Synchronizing multiple views requires a clear shared interaction model",
       "Dynamic availability needs to be treated as a normal product state rather than an exceptional error",
     ],
+
+    layoutOverview: [
+      {
+        device: "mobile",
+        breakpoint: "390px",
+        columns: "1 column",
+        layoutDescription:
+          "Single-column search-first experience with swipeable property cards. Map view toggles to full-screen overlay.",
+        keyFeatures: [
+          "Search bar with destination autocomplete at top",
+          "Swipeable property cards in vertical feed",
+          "Full-screen map toggle with property pins",
+          "Bottom-sheet filters with swipe-to-dismiss",
+        ],
+      },
+      {
+        device: "tablet",
+        breakpoint: "768px",
+        columns: "2 columns",
+        layoutDescription:
+          "Split view with property list on the left and interactive map on the right. Both views stay synchronized.",
+        keyFeatures: [
+          "Synchronized list and map with hover highlighting",
+          "Property cards with image carousel preview",
+          "Collapsible filter panel above the listing",
+          "Comparison drawer accessible from selected properties",
+        ],
+      },
+      {
+        device: "desktop",
+        breakpoint: "1280px",
+        columns: "List + Map split",
+        layoutDescription:
+          "Full split-screen layout with scrollable property list, interactive map, and expandable property detail panel.",
+        keyFeatures: [
+          "Scrollable property list with sorting and filters",
+          "Large interactive map with clustered property markers",
+          "Expandable property detail panel without leaving search",
+          "Multi-property comparison overlay with key metrics",
+        ],
+      },
+    ],
+
+    timeline: {
+      duration: "5 weeks",
+      phases: [
+        "Travel discovery journey mapping",
+        "Synchronized map & list interaction design",
+        "Accommodation card & comparison component design",
+        "React implementation with map integration",
+        "Responsive layout testing & booking flow QA",
+      ],
+    },
+
+    accessibility: {
+      standards: ["WCAG 2.1 AA"],
+      keyPractices: [
+        "Map markers with keyboard navigation and screen-reader labels",
+        "Property cards with complete information accessible via keyboard",
+        "Filter controls with clear labels and state announcements",
+        "Focus management during property detail expansion",
+        "Image carousels with alt text and keyboard controls",
+      ],
+    },
+
+    targetAudience: "Travel platforms building search-to-booking accommodation experiences",
+
+    designPhilosophy:
+      "Travel decisions are inherently complex — Triply does not hide that complexity but organizes it. Synchronized views, meaningful comparisons, and graceful availability changes let users explore confidently without losing context or previous selections.",
   },
 ];
 

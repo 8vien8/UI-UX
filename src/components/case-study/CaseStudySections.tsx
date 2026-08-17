@@ -4,8 +4,11 @@ import {
   Code2,
   GraduationCap,
   Layers3,
+  Layout,
   List,
   Palette,
+  Shield,
+  Timer,
   Workflow,
 } from "lucide-react";
 import type { CaseStudy } from "@/data/caseStudies";
@@ -20,6 +23,9 @@ import {
 import { ProcessList } from "./ProcessList";
 import { StateCard } from "./StateCard";
 import { TextPanel } from "./TextPanel";
+import { LayoutOverviewSection } from "./LayoutOverviewSection";
+import { AccessibilitySection } from "./AccessibilitySection";
+import { ProjectTimelineSection } from "./ProjectTimelineSection";
 
 const TOKEN_PREVIEW_LIMIT = 8;
 
@@ -67,9 +73,23 @@ export function CaseStudySections({ study, mode }: CaseStudySectionsProps) {
         <ConstraintsList items={study.constraints} variant={constraintsVariant} />
       </CaseStudySection>
 
+      {/* NEW: Layout Overview — page mode only */}
+      {isPage && (
+        <CaseStudySection
+          id="layout-overview"
+          eyebrow="03"
+          variant="panel"
+          icon={<Layout className="h-4 w-4" />}
+          title="Layout Overview"
+          description="How the interface adapts across mobile, tablet, and desktop breakpoints."
+        >
+          <LayoutOverviewSection layouts={study.layoutOverview} />
+        </CaseStudySection>
+      )}
+
       <CaseStudySection
         id={isPage ? "process" : undefined}
-        eyebrow={isPage ? "03" : undefined}
+        eyebrow={isPage ? "04" : undefined}
         variant={sectionVariant}
         icon={<Workflow className="h-4 w-4" />}
         title="Process"
@@ -79,7 +99,7 @@ export function CaseStudySections({ study, mode }: CaseStudySectionsProps) {
 
       <CaseStudySection
         id={isPage ? "design-code" : undefined}
-        eyebrow={isPage ? "04" : undefined}
+        eyebrow={isPage ? "05" : undefined}
         variant={sectionVariant}
         icon={<Code2 className="h-4 w-4" />}
         title="Design → Code"
@@ -108,9 +128,23 @@ export function CaseStudySections({ study, mode }: CaseStudySectionsProps) {
         </div>
       </CaseStudySection>
 
+      {/* NEW: Accessibility — page mode only */}
+      {isPage && (
+        <CaseStudySection
+          id="accessibility"
+          eyebrow="06"
+          variant="panel"
+          icon={<Shield className="h-4 w-4" />}
+          title="Accessibility"
+          description="Standards and practices applied to ensure inclusive, usable interfaces."
+        >
+          <AccessibilitySection accessibility={study.accessibility} />
+        </CaseStudySection>
+      )}
+
       <CaseStudySection
         id={isPage ? "states" : undefined}
-        eyebrow={isPage ? "05" : undefined}
+        eyebrow={isPage ? "07" : undefined}
         variant={sectionVariant}
         icon={<Layers3 className="h-4 w-4" />}
         title="States & Edge Cases"
@@ -127,10 +161,24 @@ export function CaseStudySections({ study, mode }: CaseStudySectionsProps) {
         </div>
       </CaseStudySection>
 
+      {/* NEW: Project Timeline — page mode only */}
+      {isPage && (
+        <CaseStudySection
+          id="timeline"
+          eyebrow="08"
+          variant="panel"
+          icon={<Timer className="h-4 w-4" />}
+          title="Project Timeline"
+          description="Key phases from research through implementation and validation."
+        >
+          <ProjectTimelineSection timeline={study.timeline} />
+        </CaseStudySection>
+      )}
+
       {isPage ? (
         <section id="results" className="grid gap-8 md:grid-cols-2">
           <CaseStudySection
-            eyebrow="06"
+            eyebrow="09"
             variant="panel"
             icon={<CheckCircle className="h-4 w-4" />}
             title="Results"
@@ -138,7 +186,7 @@ export function CaseStudySections({ study, mode }: CaseStudySectionsProps) {
             <BulletList items={study.results} variant={bulletVariant} />
           </CaseStudySection>
           <CaseStudySection
-            eyebrow="07"
+            eyebrow="10"
             variant="panel"
             icon={<GraduationCap className="h-4 w-4" />}
             title="Key Learnings"
@@ -167,3 +215,4 @@ export function CaseStudySections({ study, mode }: CaseStudySectionsProps) {
     </div>
   );
 }
+
